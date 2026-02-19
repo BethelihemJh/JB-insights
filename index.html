@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JB Insights | Professional Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --black: #000000;
+            --text-light: #ffffff;
+            --gray: #111111;
+            --transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--black);
+            color: var(--text-light);
+            line-height: 1.8;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Scroll Animation Classes --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: rgba(0,0,0,0.9);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #222;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .nav-logo:hover { transform: scale(1.05); }
+
+        .nav-logo img { width: 40px; border-radius: 5px; animation: slideInLeft 1s ease-out; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            margin-left: 20px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .nav-links a:hover { color: var(--gold); transform: translateY(-2px); }
+
+        /* --- Home Section --- */
+        #home {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+        }
+
+        .hero-text { flex: 1; animation: slideInLeft 1s ease-out; }
+        .hero-text .headline { font-size: 1.1rem; margin-bottom: 5px; }
+        .hero-text .welcome-msg { font-size: 1.2rem; font-weight: 700; color: var(--gold); margin-bottom: 15px; }
+        .hero-text p { font-size: 1rem; max-width: 500px; margin-bottom: 25px; }
+
+        .btn-horizontal { display: flex; gap: 15px; }
+        .btn {
+            padding: 12px 28px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-gold { background: var(--gold); color: black; }
+        .btn-gold:hover { background: #fff; transform: scale(1.05); }
+
+        .btn-outline { border: 1px solid var(--gold); color: var(--gold); }
+        .btn-outline:hover { background: var(--gold); color: black; transform: scale(1.05); }
+
+        /* Animated Right Side Logo */
+        .hero-image { flex: 1; display: flex; justify-content: flex-end; animation: slideInRight 1.2s ease-out; }
+        .animated-logo {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.5s;
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        .animated-logo:hover {
+            transform: scale(1.1) rotate(5deg);
+            filter: drop-shadow(0 0 30px var(--gold));
+        }
+
+        /* --- About Section (Centered & Minimal) --- */
+        #about {
+            padding: 150px 8% 100px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .about-content {
+            max-width: 750px;
+            font-size: 1rem; 
+            color: #bbb;
+            margin-bottom: 40px;
+        }
+
+        /* --- Vision Section (Golden Arrows & List) --- */
+        #vision {
+            padding: 100px 8%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .vision-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .vision-item {
+            font-size: 1.15rem;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .vision-item:hover { transform: translateX(10px); }
+        .vision-item::before {
+            content: '➤';
+            margin-right: 20px;
+            font-size: 1.2rem;
+            animation: point 2s infinite;
+        }
+
+        /* --- Contact Section --- */
+        #contact { padding: 100px 8%; }
+        .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+        
+        .gold-email { 
+            color: var(--gold) !important; 
+            text-decoration: none; 
+            font-size: 1.5rem; 
+            font-weight: 700;
+            display: block;
+            margin: 20px 0;
+            transition: 0.3s;
+        }
+        .gold-email:hover { letter-spacing: 1px; }
+
+        input, textarea {
+            width: 100%;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            padding: 15px;
+            color: white;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+        input:focus { border-color: var(--gold); outline: none; }
+
+        .submit-btn {
+            background: var(--gold);
+            color: black;
+            padding: 15px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .submit-btn:hover { background: white; transform: scale(1.02); }
+
+        /* --- Social Icons --- */
+        .social-row { display: flex; gap: 25px; margin-top: 20px; }
+        .icon-link {
+            transition: var(--transition);
+            animation: floating 3.5s ease-in-out infinite;
+        }
+        .icon-link:hover { transform: translateY(-10px) scale(1.2); }
+        .social-row img { width: 38px; height: 38px; }
+
+        /* --- Footer --- */
+        .footer-note {
+            text-align: center;
+            padding: 50px 0;
+            color: #444;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        /* --- Keyframes --- */
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes slideInRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes floating { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        @keyframes point { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+
+        @media (max-width: 768px) {
+            #home { flex-direction: column; text-align: center; padding-top: 120px; }
+            .btn-horizontal { justify-content: center; }
+            .hero-image { justify-content: center; margin-top: 50px; }
+            .contact-layout { grid-template-columns: 1fr; }
+            .animated-logo { width: 220px; height: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home" class="nav-logo">
+            <img src="JB insights.jpeg" alt="Logo">
+            <span>JB Insights</span>
+        </a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#vision">Vision</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="hero-text">
+            <div class="headline">one software away to solve your problems.</div>
+            <div class="welcome-msg">Welcome to JB insights!</div>
+            <p>JB insights a business works on developing your thoughts into a software. I would love to create the exact same you asked for.</p>
+            <div class="btn-horizontal">
+                <a href="#contact" class="btn btn-gold">order now</a>
+                <a href="#contact" class="btn btn-outline">contact us</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="JB insights.jpeg" class="animated-logo" alt="JB Insights">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="reveal">
+        <div class="about-content">
+            JB insights is created to solve real world problems by creating websites, application and ai platforms to make life easier. There are many problems rumbling about share your thoughts who said the ideas can not develop by developers. I got you just list the real world problem then rest is duty of the developer.
+        </div>
+        
+        <div class="social-row">
+            <a href="https://www.linkedin.com/public-profile/settings/" target="_blank" class="icon-link"><img src="linkedin.png" alt="LinkedIn"></a>
+            <a href="https://github.com/BethelihemJh" target="_blank" class="icon-link"><img src="github.png" alt="GitHub"></a>
+            <a href="https://www.tiktok.com/@bbethelhem?_r=1&_t=ZS-942nZBdlPea" target="_blank" class="icon-link"><img src="tiktok.png" alt="TikTok"></a>
+        </div>
+        <div class="footer-note">@2026 JB INSIGHT</div>
+    </section>
+
+    <!-- Vision Section -->
+    <section id="vision" class="reveal">
+        <div class="vision-list">
+            <div class="vision-item">providing responsive website for ur business</div>
+            <div class="vision-item">creating application that saves time</div>
+            <div class="vision-item">actively working on children and adults</div>
+            <div class="vision-item">A spiritual content that shape your life</div>
+            <div class="vision-item">Ai platforms</div>
+            <div class="vision-item">Anything that minimize the community probs</div>
+        </div>
+        <div class="footer-note">@2026 JB INSIGHT</div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="reveal">
+        <div class="contact-layout">
+            <div class="contact-left">
+                <p style="color: #666; font-weight: 600;">Contact Details</p>
+                <a href="mailto:bethelihemjh@gmail.com" class="gold-email">bethelihemjh@gmail.com</a>
+                <div class="social-row">
+                    <a href="https://www.linkedin.com/public-profile/settings/" target="_blank" class="icon-link"><img src="linkedin.png" alt="LinkedIn"></a>
+                    <a href="https://github.com/BethelihemJh" target="_blank" class="icon-link"><img src="github.png" alt="GitHub"></a>
+                    <a href="https://www.tiktok.com/@bbethelhem?_r=1&_t=ZS-942nZBdlPea" target="_blank" class="icon-link"><img src="tiktok.png" alt="TikTok"></a>
+                </div>
+            </div>
+            
+            <div class="contact-right">
+                <form action="mailto:bethelihemjh@gmail.com" method="POST" enctype="text/plain">
+                    <input type="text" placeholder="Name" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea rows="5" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="submit-btn">SUBMIT</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-note">@2026 JB INSIGHT</div>
+    </section>
+
+    <script>
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Magnetic effect for the hero logo
+        const heroLogo = document.querySelector('.animated-logo');
+        document.addEventListener('mousemove', (e) => {
+            const { clientX, clientY } = e;
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const moveX = (clientX - centerX) / 50;
+            const moveY = (clientY - centerY) / 50;
+            
+            heroLogo.style.transform = `translate(${moveX}px, ${moveY}px) rotate(${moveX}deg)`;
+        });
+    </script>
+</body>
+</html>
